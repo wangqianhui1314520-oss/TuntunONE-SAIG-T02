@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>互助单担保结算 · 状态流转图｜豚豚 ONE #13</title>
+<style>
+:root{--ink:#103f42;--mute:#50696b;--teal:#047969;--brace:#75ad9f;--line:#cfe1dd;--paper:#fff;--wash:#eff8f5;--blue:#295985;--warm:#8a4b19}
+*{box-sizing:border-box}
+body{margin:0;background:#edf5f2;color:var(--ink);font:15px/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:auto;padding:clamp(14px,2.5vw,40px)}
+header,footer,.row,.meta,.stats,.legend,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:22px}
+.meta,.legend{justify-content:flex-start;flex-wrap:wrap}
+.meta{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--teal)}
+.mark{display:inline-flex;gap:5px;align-items:flex-end}
+.mark i{display:block;width:6px;border-radius:6px;background:var(--teal);height:14px;transform:rotate(24deg)}
+.mark i:nth-child(2){height:19px;background:#56b69e}
+.mark i:last-child{height:11px;background:#edab57}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2.4vw,36px);line-height:1.25;margin-top:9px;letter-spacing:.4px}
+h2{font-size:18px;letter-spacing:.1px}
+h3{font-size:16px}
+small,.muted{font-size:13px;color:var(--mute)}
+code,.mono,.num{font:600 12px/1.4 Consolas,Monaco,monospace;letter-spacing:.15px}
+code{font-size:13px}
+button{font:inherit;cursor:pointer}
+.print{background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;white-space:nowrap}
+.print:hover,.print:focus-visible{border-color:var(--teal)}
+.tag{display:inline-flex;padding:5px 10px;background:#ddf3e8;color:#086958;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap}
+.sheet,.math,.checks{border:1px solid #d4e5df;background:white;border-radius:24px;box-shadow:0 8px 24px #245e4907}
+.sheet{padding:22px 24px}
+.legend{gap:9px;padding:0;margin:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:6px;background:#f0f6f4;border-radius:30px;padding:4px 11px;font-size:13px;font-weight:600}
+.legend li span{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.legend li:nth-child(2) span{background:#395f92}
+.legend li:last-child span{background:#b37331}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px;margin:18px 0 0;padding:0;list-style:none}
+.node{position:relative;background:#f6faf9;min-height:115px;border:1px solid var(--line);padding:13px 12px;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start}
+.node:after{content:"";width:15px;height:8px;background:var(--brace);clip-path:polygon(0 40%,65% 40%,65% 0,100% 50%,65% 100%,65% 60%,0 60%);position:absolute;top:50%;left:calc(100% + 6px)}
+.node:last-child:after{display:none}
+.node small{font-size:13px;line-height:1.45}
+.node .num{color:var(--teal);margin-bottom:10px;font-weight:600}
+.node strong{font-size:17px;margin-bottom:4px}
+.node.start{background:#e1f6ed;border-color:#a2d9c6}
+.node.end{background:var(--ink);border-color:var(--ink);color:white}
+.end .num{color:#99e9d2}.end small{color:#d8eeea}
+.note{display:flex;margin-top:12px;gap:10px;align-items:center;background:var(--wash);padding:10px 14px;border-radius:12px;font-size:14px}
+.note b{white-space:nowrap;color:#00725e}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.branch{border-radius:16px;padding:15px 18px;font-size:14px;display:flex;flex-direction:column;gap:9px}
+.refund{--accent:var(--blue);--border:#cddfeb;background:#f1f7fd}
+.review{--accent:var(--warm);--border:#efd6bc;background:#fff7ed}
+.branch h2,.branch .from,.branch code,.arrow{color:var(--accent)}
+.branch .from{font-size:13px;font-weight:600}
+.branch .row{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.branch .bar{background:white;border:1px solid var(--border);border-radius:8px;padding:8px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:600}
+.arrow{display:inline-block;font-family:Arial,sans-serif;font-size:19px;line-height:1}
+.expl{color:#394f51}
+.lower{display:grid;grid-template-columns:1.07fr 1fr;gap:16px;margin-top:16px}
+.math,.checks{padding:19px 24px}
+.stats{gap:10px;display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0}
+.stat{padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fafcfb}
+.stat b{font-size:23px;line-height:1.25;display:block}
+.stat:last-child{color:var(--teal);background:var(--wash)}
+.stat small{display:block}
+.sim{display:flex;align-items:center;gap:12px;font-size:14px}
+.sim label{white-space:nowrap;font-weight:600}
+.sim input{flex:1;min-width:45px;accent-color:var(--teal);cursor:pointer}
+#result{font-size:14px;margin-top:7px}
+.rules{list-style:none;display:grid;gap:7px;margin:12px 0 0;padding:0;font-size:14px}
+.rules li{position:relative;padding-left:17px}
+.rules li:before{content:"";width:7px;height:7px;position:absolute;left:0;top:8px;border-radius:2px;background:#6eb5a5}
+footer{color:var(--mute);font-size:13px;margin-top:14px;padding:0 6px}
+footer code{font-size:12px}
+@media(max-width:1160px){.sheet,.math,.checks{padding:16px}.node{padding:12px 8px}.node .num{font-size:11px}.node strong{font-size:15px}.node small{font-size:12px}.flow{gap:19px}.node:after{left:calc(100% + 3px);width:12px}.sheet>.row{flex-wrap:wrap}.actions{flex-direction:column}.node .num{word-break:break-all}}
+@media(max-width:920px){.flow{display:flex;flex-direction:column;gap:17px;margin-top:15px}.node{min-height:auto;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;align-items:center}.node .num{margin:0;font-size:12px}.node strong{font-size:16px;margin:0;text-align:right}.node small{grid-column:span 2;font-size:14px;margin-top:3px}.node:after{transform:rotate(90deg);left:calc(50% - 6px);top:calc(100% + 5px)}.note{align-items:flex-start;flex-direction:column;gap:4px}.branches,.lower{grid-template-columns:1fr}.legend{gap:5px}.legend li{font-size:12px;padding:4px 8px}.actions{align-items:flex-start;flex-wrap:wrap;flex-direction:row}header,footer{flex-direction:column;align-items:flex-start}header{gap:10px;margin-bottom:16px}.actions{align-items:center}.print{font-size:13px;padding:5px 12px;border-radius:8px}.row{flex-wrap:wrap}.branch{padding:14px}.stat{padding:8px}.stat small{font-size:12px}.sim{flex-wrap:wrap}.sheet,.math,.checks{border-radius:17px}}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:white;font-size:12px;line-height:1.35}main{max-width:none;padding:0}header,footer,.actions{flex-direction:row;align-items:center}header{margin-bottom:11px}.meta{font-size:10px}.tag,.legend li,.branch .from,.muted,small,footer,footer code{font-size:11px}h1{font-size:23px;margin-top:6px}h2{font-size:15px}.print,.sim input{display:none}.sheet,.math,.checks{padding:12px 14px;box-shadow:none;border-radius:14px}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;margin-top:10px}.node{display:flex;align-items:flex-start;min-height:85px;padding:10px 8px}.node .num{margin-bottom:6px;font-size:10px}.node strong{font-size:14px}.node small{font-size:11px}.node:after{transform:none;width:12px;left:calc(100% + 3px);top:48%}.note{flex-direction:row;font-size:12px;margin-top:9px;padding:7px 11px}.branches,.lower{grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.branch{padding:11px 13px;gap:7px;font-size:12px}.branch .bar{padding:7px}.branch code{font-size:11px}.stats{margin:8px 0}.stat{padding:6px 9px}.stat b{font-size:20px}.rules{font-size:12px;gap:6px;margin-top:8px}.rules li:before{top:4px}.sim,#result{font-size:12px}.sim label{font-size:0}.sim label:after{content:"示例裁决 · 接单方分得";font-size:12px}footer{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <div class="meta"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>豚豚 ONE　/　T02　/　#13</div>
+    <h1>互助单担保结算 · 状态流转图</h1>
+  </div>
+  <div class="actions"><span class="tag">沙盒 · 只有虚拟积分</span><button class="print" onclick="window.print()">打印 / 存为 PDF</button></div>
+</header>
+
+<section class="sheet" aria-labelledby="normal">
+  <div class="row">
+    <h2 id="normal">正常交接：先冻结，收件后再授权放款</h2>
+    <ul class="legend"><li><span></span>冻结与放款</li><li><span></span>取件前退回</li><li><span></span>取件后争议</li></ul>
+  </div>
+  <ol class="flow">
+    <li class="node start"><span class="num">01 / open</span><strong>待接单</strong><small>发单人确认<br>冻结互助费</small></li>
+    <li class="node"><span class="num">02 / claimed</span><strong>待确认人选</strong><small>受邀人申请<br>锁定一个提议</small></li>
+    <li class="node"><span class="num">03 / agreed</span><strong>待取件</strong><small>发单人同意<br>按差额调账</small></li>
+    <li class="node"><span class="num">04 / picked</span><strong>配送中</strong><small>接单人取件<br>托管额不变</small></li>
+    <li class="node"><span class="num">05 / arrived</span><strong>已送达</strong><small>接单人送达<br>等待本人收件</small></li>
+    <li class="node"><span class="num">06 / received</span><strong>待放款</strong><small>发单人已收件<br>仍未转出</small></li>
+    <li class="node end"><span class="num">07 / settled</span><strong>已结算</strong><small>发单人再授权<br>接单人入账</small></li>
+  </ol>
+  <div class="note">
+    <b>02 ↩ 01　撤回重派</b>
+    <span>双方任一人撤回或拒绝提议，回到待接单。同一订单不重复冻结。提议本身不改账，只有最终确认时才调价一次：涨价补冻，降价退差。</span>
+  </div>
+  <div class="branches">
+    <section class="branch refund">
+      <div class="row"><h2>分支 A　全额退回</h2><span class="from">从 01–03，取件前</span></div>
+      <div class="bar">到期未取件 <span class="arrow">→</span> 已超时 <code>expired</code><span class="arrow">→</span> 全退</div>
+      <div class="bar">主动撤单 <span class="arrow">→</span> 已取消 <code>cancelled</code><span class="arrow">→</span> 全退</div>
+      <p class="expl">无人接单、待确认或已同意但未取件，送达期限一到自动解冻。发单人可在 01–03 撤单，接单人可在 03 退出。<b>邀请超时只换轮，不等于订单到期。</b></p>
+    </section>
+    <section class="branch review">
+      <div class="row"><h2>分支 B　暂停并转人工</h2><span class="from">从 04–06，取件后</span></div>
+      <div class="bar">一方发起 / 超时 <span class="arrow">→</span> 争议处理中 <code>disputed</code></div>
+      <div class="bar">人工裁决 <span class="arrow">→</span> 全退 <code>refunded</code> 或有放款 <code>settled</code></div>
+      <p class="expl">送达期限与最后进度中较晚者再过 24 小时，自动转争议。双方可各补 10 次材料；由非当事管理员写明依据，裁定全退、部分放款或全额放款，余款退回。</p>
+    </section>
+  </div>
+</section>
+
+<div class="lower">
+  <section class="math" aria-labelledby="example">
+    <div class="row"><h2 id="example">一笔订单，逐分对账</h2><small>拖动试算 · 不写入账本</small></div>
+    <div class="stats">
+      <div class="stat"><small>下单冻结</small><b>6</b></div>
+      <div class="stat"><small>确认后补冻</small><b>+2</b></div>
+      <div class="stat"><small>最终托管</small><b>8</b></div>
+    </div>
+    <div class="sim">
+      <label for="paid">裁决给接单方</label>
+      <input id="paid" type="range" min="0" max="8" value="5" step="1">
+      <output for="paid" id="payout">5 分</output>
+    </div>
+    <p id="result" aria-live="polite">已结算：接单方 5 分 + 退发单方 3 分 = 8 分，差额 0。</p>
+  </section>
+  <section class="checks" aria-labelledby="audit">
+    <h2 id="audit">三道账务检查</h2>
+    <ul class="rules">
+      <li><b>发单前：</b>初始 100 分，单笔默认 50（可设 1–50），每日默认 100（可设 1–500）。北京时间零点重算；只计冻结和补冻，退款不恢复日额度。</li>
+      <li><b>结单时：</b>冻结 + 补冻 − 调价退差 = 放款 + 结单退回。结单前核验实际托管，终态不重复放款或退款。</li>
+      <li><b>全局：</b>开户总发放 = 全部可用 + 未结单冻结。核验余额非负、每单流水与订单一致；流水只追加，原记录不可修改、删除。</li>
+    </ul>
+  </section>
+</div>
+<footer>
+  <span>复核入口：积分账本 → 逐笔流水　/　运营中心 → 对账</span>
+  <span>源码目录执行　<code>python -B -X utf8 manage.py audit --demo</code></span>
+</footer>
+</main>
+<script>
+const slider = document.querySelector("#paid");
+slider.addEventListener("input", () => {
+  const paid = Number(slider.value);
+  document.querySelector("#payout").value = paid + " 分";
+  document.querySelector("#result").textContent = (paid ? "已结算" : "已退款") +
+    "：接单方 " + paid + " 分 + 退发单方 " + (8 - paid) + " 分 = 8 分，差额 0。";
+});
+</script>
+</body>
+</html>

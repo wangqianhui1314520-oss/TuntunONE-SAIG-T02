@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的订单 · 豚豚 ONE</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f31;--jade:#007962;--mint:#e4f8f1;--muted:#647979;--line:#e4eeeb;--gap:22px}
+body{margin:0;font:15px/1.5 "Noto Sans SC","Microsoft YaHei UI",sans-serif;color:var(--ink);background:linear-gradient(150deg,#e8f7f1 0,transparent 43%),#f5f9f8;min-height:100vh}
+.wrap{width:min(1176px,92%);margin:auto}
+.row,button,.line,h2,h3,small{display:flex;align-items:center;gap:8px}
+.line{justify-content:space-between}button{font:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer;justify-content:center}button:hover{filter:brightness(.94)}
+i{display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex-shrink:0}i svg{width:19px;height:19px;display:block}
+header{background:white;border-bottom:1px solid var(--line)}
+header>.wrap{height:78px}
+.logo{font-weight:800;letter-spacing:-.7px;font-size:23px;gap:6px}.logo img{width:47px}.logo strong{color:var(--jade);margin-left:-2px;font:900 23px/1 Arial}
+nav{height:100%;gap:40px!important;margin-left:7%}
+nav button{height:100%;color:#516768;font-weight:500;position:relative;font-size:16px}
+nav .on,.on{color:var(--jade);font-weight:700}
+nav .on:after{content:"";position:absolute;bottom:0;width:28px;border-radius:5px 5px 0 0;height:4px;background:var(--jade)}
+.profile{margin-left:auto;gap:24px}
+.avatar{width:38px;height:38px;background:#d4eee9;border-radius:50%;color:#136d5c;font-weight:700}
+.bell{position:relative}.bell i svg{width:22px;height:22px}.bell:after{content:"";width:7px;height:7px;border:2px solid white;background:#ff854f;border-radius:50%;position:absolute;top:-3px;right:-2px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.5px}
+h2{font-size:19px}h3{font-size:16px;font-weight:600}
+.title{padding:32px 0 24px}
+.title .row{gap:26px}
+.tabs{display:flex;background:#e4efeb;padding:4px;border-radius:12px}
+.tabs button{height:33px;padding:0 18px;font-size:14px;color:#58716e}
+.tabs .on{border-radius:9px;background:white;color:var(--jade);box-shadow:0 1px 4px #04342c13}
+.primary,.soft,.outline{padding:0 17px;height:42px;border-radius:12px;font-weight:600;font-size:14px}
+.primary{background:var(--jade);color:white;box-shadow:0 4px 8px #04634b12}
+.soft{background:var(--mint);color:var(--jade)}.outline{border:1px solid #dae7e3}
+.title .primary{height:46px;font-size:16px;padding:0 21px}
+.grid{display:grid;grid-template-columns:minmax(0,2.04fr) minmax(335px,1fr);gap:var(--gap);padding-bottom:36px;align-items:start}
+section{border-radius:22px;background:white;box-shadow:0 6px 26px #00332a06,0 1px 2px #00332a03;border:1px solid var(--line);padding:24px}
+.hero{grid-row:span 2}
+.food{height:70px;width:70px;border-radius:16px;object-fit:cover}
+.order{gap:16px}
+.order h2{font-size:21px;margin-bottom:5px}.status{padding:4px 11px;border-radius:20px;font-size:13px;font-weight:600;background:var(--mint);color:var(--jade);gap:6px;margin-left:4px}
+.status:before{content:"";height:7px;width:7px;border-radius:50%;background:#09a776}
+small,.muted{color:var(--muted);font-size:14px}
+small i svg,.muted i svg{width:16px;height:16px}
+.price{font-size:16px;font-weight:600;color:#97550e}.price b{font:700 25px Arial}
+.eta{text-align:right;margin-left:auto;font-size:15px;color:#58716e}.eta b{color:var(--jade);font:bold 31px/1.3 Arial;letter-spacing:-.7px;margin:0 6px}
+.eta small{justify-content:flex-end}
+.map{position:relative;margin-top:22px;border-radius:16px;overflow:hidden;background:#e5f2ed;aspect-ratio:720/305;isolation:isolate}
+.chart{height:100%;width:100%;position:absolute;inset:0;z-index:-1}
+.legend,.pin,.bike,.near{position:absolute;white-space:nowrap;display:flex;align-items:center}
+.legend{left:12px;bottom:12px;padding:4px 9px;background:#ffffffdb;color:#53716e;border-radius:7px;gap:4px;font-size:12px}
+.legend svg{width:14px;height:14px}
+.pin,.bike,.near{transform:translate(-50%,-50%);box-shadow:0 4px 12px #2a594026;background:white;border-radius:12px;font-weight:650}
+.pin{font-size:15px;gap:8px;padding:7px 13px 7px 7px}
+.pin i{height:24px;width:24px;border-radius:8px;color:white;font-size:14px;background:var(--jade)}
+.pin.end i{background:#f28b3b}
+.pin:after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%) rotate(45deg);width:11px;height:11px;background:white;border-radius:2px}
+.start{left:18.056%;top:55%}.end{left:81.25%;top:18%}
+.bike{left:53.47%;top:48.52%;height:50px;width:50px;justify-content:center;color:white;background:#009679;border-radius:50%;border:3px solid white;box-shadow:0 0 0 10px #00ab7a22,0 4px 12px #00504342}
+.bike svg{width:28px;height:28px}
+.near{left:53.47%;top:68%;color:#006a54;padding:5px 12px;font-size:14px}
+.flow{margin:26px 9px;display:flex;justify-content:space-between;position:relative}
+.flow:before{content:"";position:absolute;top:10px;left:38px;right:38px;height:3px;background:linear-gradient(90deg,#14a584 66.66%,#e1ebe8 66.66%)}
+.step{display:flex;flex-direction:column;align-items:center;width:76px;position:relative;font-weight:500;font-size:14px}
+.step i{width:22px;height:22px;border-radius:50%;background:#10a282;color:white;margin-bottom:8px}
+.step i svg{width:15px;height:15px;stroke-width:3}
+.step small{font:14px Arial;margin-top:4px}
+.step.now{font-weight:700;color:var(--jade)}.step.now i{background:var(--jade);box-shadow:0 0 0 5px var(--mint)}
+.step.now i:before{content:"";width:8px;height:8px;border-radius:50%;background:white}
+.step.wait i{background:white;border:3px solid #d6e5df}
+.step.wait{color:var(--muted)}
+.contact{padding-top:20px;border-top:1px solid var(--line);gap:12px}
+.contact .avatar{background:#ffedcd;color:#9d641a;height:43px;width:43px}
+.contact span{margin-right:auto}.contact small{margin-top:3px;font-size:13px;gap:5px}
+.ai{background:linear-gradient(124deg,#e0f8ee 5%,#edfaf7 51%,#e3f4fb);border-color:#d5ece6;position:relative;overflow:hidden}
+.ai img{position:absolute;right:15px;top:4px;width:105px;transform:rotate(-10deg);filter:drop-shadow(0 7px 5px #00918021)}
+.ai h2{color:#075f54}.ai p{margin:9px 0 21px;color:#386d64;font-size:14px}
+.ask{height:48px;padding:0 8px 0 15px;background:white;border:1px solid #d0e9e3;border-radius:12px;font-size:14px;color:#607875}
+.ask button{background:var(--jade);color:white;width:32px;height:32px;border-radius:9px}
+.privacy{margin-top:13px;font-size:12px;color:#506e68;gap:5px}
+.next h2 span{font-size:13px;color:var(--jade);background:var(--mint);border-radius:7px;padding:2px 7px}
+.item{gap:13px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item:last-child{padding-bottom:0;border-bottom:0}.item small{margin-top:4px;font-size:13px}
+.badge{border-radius:13px;width:48px;height:48px;background:#fff3dd;color:#b76a11}
+.badge svg{height:24px;width:24px}.badge.blue{background:#eaf2ff;color:#4271b0}.badge.purple{background:#f1edff;color:#8260bb}
+.push{margin-left:auto}
+.item .soft,.item .outline{padding:0 12px;height:36px;font-size:13px;border-radius:10px}
+.next .item{padding:23px 0}.next .item:last-child{padding-bottom:0}
+.next .badge{height:42px;width:42px}
+.history{grid-column:1/-1}.history .item{padding:17px 0 0}.history .price{margin-right:15px;font-size:14px}.history .price b{font-size:19px}
+.mobile{display:none}
+@media(min-width:961px){
+.grid{grid-template-rows:auto 1fr auto}
+.next{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+.title{padding:25px 0 20px}
+.map{aspect-ratio:720/278;margin-top:18px}
+.flow{margin:22px 9px}
+.history{padding:20px 24px}
+.grid{padding-bottom:24px}
+}
+@media(max-width:1050px){nav{gap:20px!important;margin-left:4%}.profile{gap:10px}}
+@media(max-width:960px){
+.grid{grid-template-columns:100%;max-width:760px;margin:auto}.title{max-width:760px;margin:auto}
+header .profile button:last-child{display:none}
+}
+@media(max-width:760px){
+:root{--gap:14px}
+body{background:linear-gradient(#def5ec,#f3f9f7 54%);padding-bottom:80px}
+.wrap{width:calc(100% - 28px)}
+.desktop,nav.row,.profile button:last-child,.price.desktop{display:none}
+.mobile{display:flex}
+header{border:0;background:transparent}
+header>.wrap{height:62px}
+.logo{font-size:19px}.logo strong{font-size:19px}.logo img{width:38px}
+.profile{gap:17px}.profile .mobile{font-size:13px;gap:5px;color:var(--jade);font-weight:600}
+.title{padding:5px 2px 15px}.title>.row{width:100%;justify-content:space-between;gap:0}
+h1{font-size:23px}.tabs button{height:28px;font-size:13px;padding:0 12px}.tabs{background:#d6ede5}
+section{padding:16px;border-radius:19px}
+.order{gap:11px}.order h2{font-size:17px;gap:4px;margin-bottom:3px}.order small{font-size:12px;gap:5px}
+.food{width:50px;height:50px;border-radius:12px}.status{font-size:11px;gap:3px;padding:3px 7px}
+.status:before{width:5px;height:5px}.eta{font-size:12px}.eta b{display:block;font-size:23px;margin:0}
+.map{aspect-ratio:1.58;margin-top:15px;border-radius:13px}
+.chart{width:115%;left:-7.5%}
+.pin{font-size:12px;gap:4px;padding:5px 8px 5px 5px;border-radius:9px}
+.pin i{width:19px;height:19px;font-size:11px;border-radius:6px}
+.start{left:14.5%;top:51%}.end{left:85%;top:14%}
+.bike{left:54%;width:39px;height:39px;box-shadow:0 0 0 7px #00ab7a25,0 3px 8px #00504336}
+.bike svg{width:23px;height:23px}.near{left:54%;font-size:12px;padding:4px 9px;top:71%}
+.legend{left:7px;bottom:7px;font-size:10px;padding:3px 6px}.legend svg{width:12px;height:12px}
+.flow{margin:19px 0 17px}.flow:before{left:28px;right:28px;top:8px}
+.step{font-size:13px;width:56px}.step small{font-size:12px;margin-top:3px}
+.step i{width:18px;height:18px;margin-bottom:6px}.step i svg{width:13px;height:13px}
+.contact{gap:8px;padding-top:14px}.contact .avatar{width:36px;height:36px;font-size:14px}
+.contact h3{font-size:14px}.contact small{font-size:11px;gap:3px;margin-top:1px}.contact small svg{width:13px;height:13px}
+.contact button{height:37px;font-size:13px;border-radius:10px;padding:0 11px;gap:5px}.contact button svg{width:16px;height:16px}
+.ai{display:none}h2{font-size:17px}
+.next .item{padding:12px 0}.item h3{font-size:14px}.item small{margin-top:3px;font-size:12px}
+.map{aspect-ratio:1.74}
+.next .item:last-child{display:none}
+.next .item:nth-child(3){padding-bottom:0;border-bottom:0}
+.bottom{position:fixed;background:white;border-top:1px solid var(--line);bottom:0;left:0;right:0;z-index:5;justify-content:space-around;padding:10px 0 13px;color:#69817f;box-shadow:0 -3px 18px #15372b05}
+.bottom button{width:19%;flex-direction:column;gap:5px;font-size:12px}.bottom svg{width:22px;height:22px}
+.bottom .add{color:var(--jade);font-weight:600}
+.add i{width:47px;height:47px;background:var(--jade);border-radius:17px;color:white;margin-top:-25px;box-shadow:0 5px 12px #00796236,0 0 0 5px white}.add i svg{width:25px;height:25px}
+}
+@media(max-width:370px){.contact button{padding:0 6px}.order{gap:6px}.order h2{font-size:15px}.eta b{font-size:20px}.pin{font-size:10px}.food{width:43px;height:43px}}
+</style>
+<script src="assets/icons.js"></script>
+<link rel="stylesheet" href="demo.css"></head>
+<body>
+<header><div class="wrap row">
+<div class="logo row"><img src="assets/tuntun.svg" alt="">豚豚<strong>ONE</strong></div>
+<nav class="row"><button>首页</button><button>互助大厅</button><button class="on">我的订单</button><button>消息</button><button>豚豚日记</button></nav>
+<div class="profile row"><button class="mobile"><i data-i="sparkles"></i>豚豚 AI</button><button aria-label="通知" class="bell"><i data-i="bell"></i></button><button><i class="avatar">满</i>小满<i data-i="chevron-down"></i></button></div>
+</div></header>
+<main class="wrap">
+<div class="line title"><div class="row"><h1>我的订单</h1><div class="tabs"><button class="on">我发的</button><button>我接的</button></div></div><button class="primary desktop"><i data-i="plus"></i>发起互助</button></div>
+<div class="grid">
+<section class="hero">
+<div class="row order"><img src="assets/rice.png" class="food" alt=""><div><h2>照烧鸡腿饭<span class="status row">配送中</span></h2><small>二食堂<i data-i="arrow-right"></i>图书馆东门<span>·</span>6 积分</small></div>
+<div class="eta"><span class="desktop">预计</span><b>12:30</b><span class="mobile">预计送达</span><span class="desktop">送达</span></div></div>
+<div class="map">
+<svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 305" preserveAspectRatio="none">
+<defs>
+<g id="tree"><ellipse cx="2" cy="4" rx="8.5" ry="7" fill="#5dab8c" opacity=".2"/><circle r="8" fill="#84cba1"/><circle r="7" cx="-1" cy="-2" fill="#a5dfaf"/><path d="M-4 0Q-4-4 0-5" fill="none" stroke="#e8f8c7" stroke-width="1.8" stroke-linecap="round"/></g>
+<g id="grove"><use href="#tree"/><use href="#tree" transform="translate(11,-9) scale(.76)"/><use href="#tree" transform="translate(17,5) scale(1.23)"/><use href="#tree" transform="translate(33,-1) scale(.8)"/></g>
+<g id="hall"><rect x="2" y="7" width="70" height="30" fill="#abc9c2" rx="4"/><rect x="0" y="2" width="70" height="30" rx="4" stroke="#c5d9d2" fill="#fbfbf4"/><rect x="4" y="6" width="62" height="22" rx="2" fill="#dde7dd"/><path d="M8 10H61M8 15H29M8 20H29" stroke="#f4f7ed" stroke-width="2"/></g>
+<g id="block"><use href="#hall"/><use href="#hall" y="48"/><use href="#hall" y="96"/></g>
+<path id="street" d="M-30 213H230Q245 213 245 198V163Q245 148 260 148H478Q492 148 492 134V110Q492 96 506 96H765"/>
+</defs>
+<rect width="720" height="305" fill="#e7f2e9"/>
+<path d="M-30 -5H210L124 102L16 94Z M254 0H422L407 111L261 127Z M451 170L696 157L681 255L440 282Z M71 234L164 236L180 310H60Z" fill="#cfebce"/>
+<path d="M396 -30C440 52 369 71 383 166S432 241 381 332" stroke="#ceebd4" stroke-width="101" fill="none"/>
+<path d="M396 -30C440 52 369 71 383 166S432 241 381 332" stroke="#b0e3ea" stroke-width="59" fill="none"/>
+<path d="M403 8Q419 27 390 72M363 102Q354 127 363 140M388 190Q410 231 402 248M392 232L393 244" fill="none" stroke="#d9f4ef" stroke-width="3" stroke-linecap="round"/>
+<g stroke="white" stroke-width="12" fill="none">
+<path d="M-15 99L236 76Q331 55 391 42L735 -5M106 -15L81 335M-10 273L745 247M-10 42L250 12M246 -22L245 330M496 -18L497 340M650 -10L665 347M31 -15L-8 298"/>
+<path stroke-width="7" d="M0 163L200 147M193 14L194 211M327 55L323 306M581 -10L584 231M449 192L736 176M409 15L721 69M-10 312L248 246M69 303L242 91"/>
+<use href="#street" stroke-width="19"/>
+</g>
+<g>
+<use href="#block" transform="translate(14,42) scale(.75)"/><use href="#block" transform="translate(116,-23) rotate(-5) scale(.9)"/><use href="#hall" transform="translate(109,123) scale(1.04 1.6)"/>
+<use href="#hall" transform="translate(193,100) rotate(-5) scale(.55)"/><use href="#hall" transform="translate(270,86) rotate(-6) scale(.7)"/>
+<use href="#block" transform="translate(263,170) scale(.78)"/><use href="#block" transform="translate(170,228) scale(.85)"/>
+<use href="#block" transform="translate(13,230) scale(.8)"/><use href="#block" transform="translate(282,-17) rotate(-13) scale(.75)"/>
+<use href="#hall" transform="translate(451,52) rotate(-4) scale(.47 .75)"/><use href="#hall" transform="translate(527,18) rotate(-4) scale(1.35 1.5)"/>
+<use href="#hall" transform="translate(517,117) rotate(-4) scale(1.6 1.25)"/>
+<use href="#block" transform="translate(677,110) rotate(-3) scale(.86)"/>
+<use href="#hall" transform="translate(548,269) rotate(-2) scale(1.27)"/><use href="#hall" transform="translate(444,268) rotate(-2) scale(.7)"/>
+<g transform="translate(550,217) rotate(-3)"><rect x="-33" y="-21" rx="21" width="95" height="44" fill="#eed1b7"/><rect x="-29" y="-17" rx="17" width="87" height="36" stroke="#fff" fill="none"/><rect x="-24" y="-13" rx="13" width="77" height="28" fill="#9fd9ad"/><path d="M14 -13V15M-11 -13V15H40V-13Z" stroke="white" fill="none"/><circle cx="14" cy="1" r="7" fill="none" stroke="white"/></g>
+</g>
+<g id="trees"></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 213H230Q245 213 245 198V163Q245 148 260 148H385" stroke="#00a179" stroke-width="8"/>
+<path d="M385 148H478Q492 148 492 134V110Q492 96 506 96H585" stroke="#0aa581" stroke-width="7" stroke-dasharray="10 10"/>
+<path d="M185 210L188 213L185 216M242 184L245 181L248 184M292 145L295 148L292 151" stroke="white" stroke-width="2"/>
+<circle cx="130" cy="213" r="8" stroke="#00886d" stroke-width="5" fill="white"/>
+<circle cx="585" cy="96" r="8" stroke="#eb8537" stroke-width="5" fill="white"/>
+</g></svg>
+<div class="pin start"><i>取</i>二食堂</div><div class="pin end"><i>送</i>图书馆东门</div>
+<div class="bike"><i data-i="bike"></i></div><div class="near">阿禾 · 湖心桥</div>
+<div class="legend"><i data-i="map"></i>路线示意</div>
+</div>
+<div class="flow">
+<div class="step"><i data-i="check"></i>已接单<small>12:02</small></div>
+<div class="step"><i data-i="check"></i>已取餐<small>12:10</small></div>
+<div class="step now"><i></i>配送中<small>12:16</small></div>
+<div class="step wait"><i></i>预计送达<small>12:30</small></div>
+</div>
+<div class="row contact"><i class="avatar">禾</i><span><h3>阿禾</h3><small><i data-i="shield-check"></i>校内已认证</small></span>
+<button class="outline">订单详情</button><button class="primary"><i data-i="message-circle"></i>联系阿禾</button></div>
+</section>
+<section class="ai"><img src="assets/tuntun.svg" alt=""><h2>豚豚 AI<i data-i="sparkles"></i></h2><p>需要帮忙问问送到哪了吗？</p>
+<div class="line ask">帮我写一条取餐留言<button aria-label="询问豚豚"><i data-i="arrow-up"></i></button></div>
+<small class="privacy"><i data-i="shield-check"></i>发送前隐藏姓名、手机号和详细地址</small>
+</section>
+<section class="next">
+<div class="line"><h2>待办事项 <span>2</span></h2><button class="muted">全部<i data-i="chevron-right"></i></button></div>
+<div class="item row"><i class="badge" data-i="package"></i><div><h3>快递代取</h3><small>已送达，等待你确认</small></div><button class="soft push">去确认</button></div>
+<div class="item row"><i class="badge blue" data-i="book-open"></i><div><h3>图书归还</h3><small>昨天完成，待评价</small></div><button class="outline push">去评价</button></div>
+<div class="line item"><small><i data-i="clock"></i>接单提醒</small><button class="muted">查看我接的单<i data-i="chevron-right"></i></button></div>
+</section>
+<section class="history"><div class="line"><h2>最近完成</h2><button class="muted">历史订单<i data-i="chevron-right"></i></button></div>
+<div class="row item"><i data-i="file-text" class="badge purple"></i><div><h3>帮忙打印课程讲义</h3><small>文印店<i data-i="arrow-right"></i>教学楼 A 座</small></div><span class="muted push desktop">昨天 16:32</span><span class="price push desktop"><b>4</b> 积分</span><button class="soft push"><i data-i="rotate-ccw"></i>再来一单</button></div>
+</section>
+</div>
+</main>
+<div class="mobile bottom"><button><i data-i="house"></i>首页</button><button><i data-i="compass"></i>接单</button><button class="add"><i data-i="plus"></i>发互助</button><button class="on"><i data-i="clipboard-list"></i>订单</button><button><i data-i="user-round"></i>我的</button></div>
+<script>
+document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+window.TTicons[el.dataset.i]+'</svg>');
+document.getElementById('trees').innerHTML=[[29,17],[137,62],[28,161],[32,187],[104,245],[181,283],[195,132],[264,26],[301,72],[332,19],[268,126],[333,181],[338,218],[341,279],[448,17],[429,80],[438,123],[440,203],[455,237],[514,84],[615,181],[628,235],[673,62],[607,287],[670,265]].map(([x,y],j)=>'<use href="#grove" transform="translate('+x+' '+y+') scale('+(j%3===0?1:.76)+')"/>').join('');
+</script>
+<script src="demo.js"></script>
+</body>
+</html>
+

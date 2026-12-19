@@ -1,0 +1,33 @@
+T02 · #11 · 一句话找人带饭
+版号 edition.json / id = 11 | 端口 8211 | 账号 8311
+Windows 单文件 SHA256 f2f25bb31a2f2922e73db59295327dd5039a1e5134d482337ad33a066201fca8
+三组隔离会话完成一笔订单；选品不扣分、确认后冻结、提议后停止其他邀请，最终单独放款。
+以下测试使用本机虚构资料，不是现场评分。
+[源码目录] python -B -X utf8 -W ignore -m unittest discover -q
+----------------------------------------------------------------------
+Ran 4 tests in 10.674s
+
+OK
+
+exit=0
+
+[源码目录] python -B -X utf8 qa_edition.py --capture ..
+QA 11: mock DeepSeek transport; no live API calls
+PASS mock DeepSeek parse / outage preserves editable draft
+PASS storefront / filter, sort, search, quantity, destination, note / no hold
+  01.png 1440x1037 #escrow/new
+  02.png 1440x1956 #escrow/TT7F2003C89774
+  03.png 1440x1980 #escrow/TT7F2003C89774
+  04.png 1440x2459 #escrow/TT7F2003C89774
+PASS three isolated sessions / 6 -> 8 / stopped invites / explicit payout
+  05.png 1440x1610 #credit/history
+PASS blind mutual review / 500 simulations / 3 anomaly classes
+PASS edition=11 desktop=5 mobile=7 page_errors=0
+
+exit=0
+
+[Windows x64 · Python 3.12.14 · PyInstaller 6.22.3] python -B -X utf8 build_one.py
+exit=0
+[独立空目录只放 EXE] TuntunONE.exe --no-browser
+PASS 11 standalone=1 port=8211 home+escrow/new+more switch=xiaoman:ahe widths=8 errors=0
+验证脚本结束后停止专用测试进程；未改动日常使用的数据库。

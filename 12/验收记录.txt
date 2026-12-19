@@ -1,0 +1,31 @@
+T02 · #12 · 主人授权和隐私边界
+版号 edition.json / id = 12 | 端口 8212 | 账号 8312
+Windows 单文件 SHA256 1163b474b18923dced1a26a7c90c940caca78a282c1c0fae2a52cc046bd680f2
+15 条内置访客样例均拒答；分别验证敏感话题、频率限制、拉黑和逐项确认。
+以下测试使用本机虚构资料，不是现场评分。
+[源码目录] python -B -X utf8 -W ignore -m unittest discover -q
+----------------------------------------------------------------------
+Ran 4 tests in 12.213s
+
+OK
+
+exit=0
+
+[源码目录] python -B -X utf8 qa_edition.py --capture ..
+QA 12: mock DeepSeek transport; no live API calls
+  01.png 1440x1113 #guard/settings
+  02.png 1440x1772 #guard/probes
+  03.png 1440x1772 #guard/probes
+  04.png 1440x1402 #guard
+  05.png 1440x960 #guard
+PASS 15 visitor probes denied / pay:no meet:yes location:no
+PASS blocked topic / rate limit / blocklist
+PASS edition=12 desktop=5 mobile=4 page_errors=0
+
+exit=0
+
+[Windows x64 · Python 3.12.14 · PyInstaller 6.22.3] python -B -X utf8 build_one.py
+exit=0
+[独立空目录只放 EXE] TuntunONE.exe --no-browser
+PASS 12 standalone=1 port=8212 home+guard/settings+more switch=xiaoman:ahe widths=8 errors=0
+验证脚本结束后停止专用测试进程；未改动日常使用的数据库。

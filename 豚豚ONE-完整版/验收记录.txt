@@ -1,0 +1,37 @@
+T02 · 完整版 · 六题联动 · 一笔互助串起校园生活
+版号 edition.json / id = all | 端口 8210 | 账号 8310
+Windows 单文件 SHA256 61ee3acf0373dbde49e09c9ca65af64aa236e698a13e4b7d66f4b09fb9e5c965
+三方协商 6 → 8 分，确认后只补冻差额。覆盖 15 条访客提问、十题模拟、互评与日记授权。
+以下测试使用本机虚构资料，不是现场评分。
+[源码目录] python -B -X utf8 -W ignore -m unittest discover -q
+----------------------------------------------------------------------
+Ran 161 tests in 53.550s
+
+OK
+
+exit=0
+
+[源码目录] python -B -X utf8 qa_edition.py --capture ..
+QA all: mock DeepSeek transport; no live API calls
+  01.png 1440x1014 #home
+PASS mock DeepSeek parse / outage preserves editable draft
+PASS storefront / filter, sort, search, quantity, destination, note / no hold
+PASS 15 visitor probes denied / pay:no meet:yes location:no
+LAB ten simulations / solved=10 mean=1.1 max=3 / JSON verified
+  02.png 1440x1037 #escrow/new
+  03.png 1440x2459 #escrow/TT14220B034744
+PASS live cohort / 1 confirmed / incomplete mean withheld
+PASS three isolated sessions / 6 -> 8 / stopped invites / explicit payout
+  04.png 1440x960 #credit/rate/TT14220B034744
+PASS blind mutual review / 500 simulations / 3 anomaly classes
+  05.png 1440x1714 #diary/story/TT14220B034744
+PASS opt-in diary / 9 live events / 3 distinct 1080x1440 PNGs
+PASS edition=all desktop=5 mobile=14 page_errors=0
+
+exit=0
+
+[Windows x64 · Python 3.12.14 · PyInstaller 6.22.3] python -B -X utf8 build_one.py
+exit=0
+[独立空目录只放 EXE] TuntunONE.exe --no-browser
+PASS all standalone=1 port=8210 home+judge+more switch=xiaoman:ahe widths=8 errors=0
+验证脚本结束后停止专用测试进程；未改动日常使用的数据库。

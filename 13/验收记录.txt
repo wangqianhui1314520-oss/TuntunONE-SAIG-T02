@@ -1,0 +1,32 @@
+T02 · #13 · 互助单担保结算
+版号 edition.json / id = 13 | 端口 8213 | 账号 8313
+Windows 单文件 SHA256 5fe98ae5c7f38bbf6481cb143123df0f9200a855cc78fe059e60c486557a3f1f
+单笔 50 → 35、每日 100 → 80，超时退回、2 + 4 仲裁、对账差额 0，核对导出的流水。
+以下测试使用本机虚构资料，不是现场评分。
+[源码目录] python -B -X utf8 -W ignore -m unittest discover -q
+----------------------------------------------------------------------
+Ran 4 tests in 12.087s
+
+OK
+
+exit=0
+
+[源码目录] python -B -X utf8 qa_edition.py --capture ..
+QA 13: mock DeepSeek transport; no live API calls
+  01.png 1440x1956 #escrow/TT41E7F2F39026
+  02.png 1440x2638 #escrow/TT41E7F2F39026
+PASS three isolated sessions / 6 -> 8 / stopped invites / explicit payout
+PASS configurable caps / single 50 -> 35 / daily 100 -> 80
+  03.png 1440x1412 #escrow/TT22B666C300F0
+  04.png 1440x1779 #escrow/TT374DD512C461
+  05.png 1440x2157 #escrow/admin
+PASS 15s expiry / split mediation / audit difference=0 / CSV verified
+PASS edition=13 desktop=5 mobile=5 page_errors=0
+
+exit=0
+
+[Windows x64 · Python 3.12.14 · PyInstaller 6.22.3] python -B -X utf8 build_one.py
+exit=0
+[独立空目录只放 EXE] TuntunONE.exe --no-browser
+PASS 13 standalone=1 port=8213 home+escrow/wallet+more switch=xiaoman:ahe widths=8 errors=0
+验证脚本结束后停止专用测试进程；未改动日常使用的数据库。

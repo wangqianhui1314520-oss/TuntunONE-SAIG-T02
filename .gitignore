@@ -1,0 +1,20 @@
+# 本地构建环境、中间产物与运行数据
+.制作记录/
+**/__pycache__/
+**/*.pyc
+*.pyo
+.pytest_cache/
+
+# 体积较大的本地发布物（交付目录中保留，不纳入 Git）
+*.exe
+*.zip
+*.bundle
+*.msi
+
+# 本地数据库 / 密钥 / 环境文件
+*.db
+*.sqlite3
+*.sqlite3-journal
+.env
+**/.env
+*.log

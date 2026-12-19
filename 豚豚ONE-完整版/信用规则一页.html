@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>豚豚 ONE · #14 互评与信用规则</title>
+<style>
+@page {size:A4;margin:0}
+*{box-sizing:border-box}
+html,body,h1,h2,p{margin:0}
+body{background:#e8edf4;color:#1b2947;font:13px/1.5 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:210mm;min-height:296mm;padding:11mm 13mm;margin:18px auto;background:#fff;box-shadow:0 8px 40px #283d5d22;display:flex;flex-direction:column}
+header,footer,.bar,.pair,.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{color:#5646ba;font-weight:700;font-size:14px}
+header b{font:700 19px Arial;letter-spacing:-.5px}
+header small{padding:5px 10px;background:#ecf8f4;color:#14674e;border-radius:18px;font-size:12px}
+.top{align-items:flex-end;margin:10px 0 14px}
+h1{font-size:31px;letter-spacing:-.5px;line-height:1.4}
+.top p{font-size:14px;color:#566783}
+.top span{font-size:12px;color:#536481;text-align:right}
+.top strong{font:700 33px/1.1 Arial;color:#4c42ad}
+.bar{background:#292d68;color:#fff;padding:13px 18px;border-radius:12px}
+.bar div{flex:1;text-align:center;white-space:nowrap}
+.bar div+div{border-left:1px solid #ffffff32}
+.bar b{font:700 23px/1.3 Arial;color:#fff}
+.bar small{font-size:12px;line-height:1.6;color:#dce3ff;display:block}
+h2{font-size:17px;display:flex;gap:8px;align-items:center;margin:13px 0 5px}
+h2 span{font:700 13px Arial;color:#5a4cc2;background:#edebff;border-radius:7px;padding:6px}
+p{color:#435471}
+p strong{color:#202e49}
+table{margin:7px 0;border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:4px 9px;text-align:left;border-bottom:1px solid #dde3ee;vertical-align:top}
+th{background:#f0f3f9;font-weight:600;color:#51637d}
+td:first-child,th:first-child{white-space:nowrap;font-weight:700}
+td:nth-child(2){white-space:nowrap;color:#5143b4;font-weight:700}
+.pair{align-items:stretch;gap:12px;margin:8px 0}
+.pair div{flex:1;padding:10px 14px;border-radius:12px;background:#f2f1ff}
+.pair div+div{background:#eaf8f4}
+.pair b{color:#4739aa;display:block;margin-bottom:3px;font-size:14px}
+.pair div+div b{color:#126957}
+.trace{background:#f4f7fd;border-radius:10px;padding:11px 14px}
+footer{margin-top:auto;border-top:1px solid #dce3ed;padding-top:10px;color:#536582;font-size:12px}
+footer b{color:#5548b4}
+nav{width:210mm;margin:16px auto 0;text-align:right}
+button{background:#433cb7;border:0;color:white;font:600 14px "Microsoft YaHei UI",sans-serif;padding:10px 20px;border-radius:10px;cursor:pointer}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}main{margin:0;box-shadow:none}nav{display:none}
+}
+@media screen and (max-width:795px) {
+ main,nav{width:100%;margin:0;padding:16px}
+ .pair,.top,footer{display:block}.pair div+div{margin-top:8px}
+ .top span{display:block;margin-top:4px;text-align:left}
+ .top strong{font-size:20px}
+ .bar{display:grid;grid-template-columns:1fr 1fr;padding:10px 5px}.bar div+div{border:0}
+ th,td{padding:5px 4px}td:first-child,td:nth-child(2),th:first-child{white-space:normal}
+ h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<nav><button type="button" onclick="window.print()">打印或另存为 PDF</button></nav>
+<main>
+<header><div>豚豚 <b>ONE</b>　/　T02　·　订单 #14</div><small>仅限同学互助，不对外提供</small></header>
+<div class="top"><div><h1>互评与信用规则</h1><p>每笔分数有来由，每条异常都能回到订单核对。</p></div><span>初始 <strong>80</strong> 分<br>信用分与虚拟积分分开</span></div>
+<div class="bar">
+<div><b>500</b><small>模拟订单 · 120 位虚拟同学</small></div>
+<div><b>860</b><small>双方评价 · 430 笔结算</small></div>
+<div><b>95%</b><small>履约率 · 830 / 870 人次</small></div>
+<div><b>88%</b><small>准时率 · 365 / 415 次</small></div>
+</div>
+<section>
+<h2><span>01</span> 先盲评，再揭晓</h2>
+<p>担保单实际放款后，双方各评一次。按角色评四项，每项 1–5 星。双方都提交或结算满 7 天才揭晓，未评不补星。平均星级取有效评价全部分项的算术平均；低星不直接扣分。</p>
+<table>
+<thead><tr><th>事件</th><th>信用分</th><th>何时生效</th></tr></thead>
+<tbody>
+<tr><td>完成互助</td><td>双方各 +1</td><td>揭晓时入账。接单人按时送达再 +1，收到四项满星再 +1。</td></tr>
+<tr><td>重复互助</td><td>不再加分</td><td>同两人在此前 7 天已有放款记录，含互换角色。保留评价，不计星级。</td></tr>
+<tr><td>仲裁有责</td><td>责任方 −5</td><td>结算或退款时由管理员认定；责任方这单不加分。</td></tr>
+<tr><td>确认刷分</td><td>参与者 −15</td><td>人工复核确认后扣分，撤销失效评价，冲回实际取得的满星奖励。</td></tr>
+</tbody>
+</table>
+<p>每笔变动限于 0–100 分。95 分起为金牌互助达人，85 分起为靠谱伙伴，75 分起为普通伙伴，60 分起为待提升，低于 60 分为需要关注。信用只作互助参考，不能抵扣费用。</p>
+</section>
+<section>
+<h2><span>02</span> 履约和准时，分开看</h2>
+<div class="pair">
+<div><b>履约率 = 成功 ÷（成功 + 本人失约）</b><p>实际放款、本人无责且不重复，才算成功。本人仲裁有责、确认后主动退出，或接单人确认后超时未取件，算本人失约；其余不计。</p></div>
+<div><b>准时率 = 按时送达 ÷ 有效送达</b><p>仅统计接单人成功履约且有送达记录的订单。送达不晚于截止时间即准时。迟到完成仍算成功。比率四舍五入至整数，无样本显示“—”。</p></div>
+</div>
+</section>
+<section>
+<h2><span>03</span> 三类线索，人工复核</h2>
+<table>
+<thead><tr><th>识别方式</th><th>命中 / 首例</th><th>判断依据（高星指四项均分 ≥ 4.75）</th></tr></thead>
+<tbody>
+<tr><td>高频互助</td><td>10 单 · S443</td><td>同两人 7 天内第 3 单起，角色互换也计入。</td></tr>
+<tr><td>集中好评</td><td>10 单 · S463</td><td>24 小时内同一人收到至少 3 位不同同学的高星评价。</td></tr>
+<tr><td>关联闭环</td><td>6 单 · S483</td><td>7 天内三人形成 A → B → C → A 高星闭环，缺一边不算。</td></tr>
+</tbody>
+</table>
+<p>仅关联已揭晓的评价。命中暂缓星级和满星奖励，不自动扣分。收到评价可申诉一次；非当事管理员核对订单、说明理由后处理。保留恢复应得奖励，撤销冲回已发奖励。普通申诉不判刷分。</p>
+</section>
+<section>
+<h2><span>04</span> 在「信用站 → 模拟复盘」核对</h2>
+<p class="trace"><strong>S001：</strong>接单人从 80 分起，完成 +1、准时 +1、收到四项满星 +1，最终 83 分。<strong>S443：</strong>同两人第 3 次合作，评价保留，双方均不再加分。样本含按时 380 单、迟到 50 单、撤单 40 单、仲裁全退 30 单。异常订单已计入上述订单，26 单产生 36 条线索，一单可涉及双方。</p>
+</section>
+<footer><span><b>本机隔离复盘</b>　虚拟订单与体验账号共用计分逻辑，不混用账本。示例结果不是导师评分。</span><span>1 / 1</span></footer>
+</main>
+</body>
+</html>

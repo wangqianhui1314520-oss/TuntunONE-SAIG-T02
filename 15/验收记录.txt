@@ -1,0 +1,32 @@
+T02 · #15 · 派给最合适的几个豚豚
+版号 edition.json / id = 15 | 端口 8215 | 账号 8315
+Windows 单文件 SHA256 b3cb86d692dfb648116f567f92d4cf2402cb5bb2ebe4805f6980d58faae12b68
+本次内置十题模拟 10/10 接单，平均 1.0 轮，单轮最多 3 人。另核实一笔双方确认订单；未满十单不报实单均值。
+以下测试使用本机虚构资料，不是现场评分。
+[源码目录] python -B -X utf8 -W ignore -m unittest discover -q
+----------------------------------------------------------------------
+Ran 4 tests in 9.902s
+
+OK
+
+exit=0
+
+[源码目录] python -B -X utf8 qa_edition.py --capture ..
+QA 15: mock DeepSeek transport; no live API calls
+  01.png 1440x1386 #lab/roster
+  02.png 1440x1008 #lab
+  03.png 1440x2036 #lab
+LAB ten simulations / solved=10 mean=1.1 max=3 / JSON verified
+  04.png 1440x1956 #escrow/TTF5F6DB6F52EB
+  05.png 1440x2161 #escrow/TTF5F6DB6F52EB
+PASS live cohort / 1 confirmed / incomplete mean withheld
+PASS three isolated sessions / 6 -> 8 / stopped invites / explicit payout
+PASS edition=15 desktop=5 mobile=7 page_errors=0
+
+exit=0
+
+[Windows x64 · Python 3.12.14 · PyInstaller 6.22.3] python -B -X utf8 build_one.py
+exit=0
+[独立空目录只放 EXE] TuntunONE.exe --no-browser
+PASS 15 standalone=1 port=8215 home+lab/roster+more switch=xiaoman:ahe widths=8 errors=0
+验证脚本结束后停止专用测试进程；未改动日常使用的数据库。

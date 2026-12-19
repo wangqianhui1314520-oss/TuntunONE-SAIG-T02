@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>待处理 · 豚豚 ONE 企业运营</title>
+<style>
+:root{--ink:#15263e;--text:#465973;--muted:#708198;--line:#e7edf4;--blue:#2264e4;--wash:#edf4ff;--bg:#f4f7fb;--rail:218px;font:14px "Noto Sans SC","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit;border:0;background:none;outline-offset:3px}button{cursor:pointer;transition:background .16s;padding:0}button:hover{background:#f3f7fc}button:focus-visible,input:focus-visible{outline:2px solid var(--blue)}svg{display:block;flex:none}i{display:inline-flex;align-items:center;justify-content:center;flex:none;font-style:normal}b,h1,h2,h3,strong{font-weight:650}small{font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;gap:10px}.push{margin-left:auto}.line{height:1px;background:var(--line)}.secondary{color:var(--text)}.muted{color:var(--muted)}.spacer{flex:1}.mobile{display:none!important}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);background:white;display:flex;flex-direction:column;z-index:3;overflow:auto;border-right:1px solid var(--line);padding:0 16px 20px}
+.brand{padding-left:11px;gap:8px;min-height:78px;font-size:21px;font-weight:800;letter-spacing:-.7px}.brand img{width:41px}.brand em{color:var(--blue);font-style:normal;font-weight:780;letter-spacing:-1px}
+nav{padding-bottom:18px}nav span{display:block;color:#8694a9;font-size:12px;margin:27px 15px 11px;font-weight:500}nav span:first-child{margin-top:19px}
+nav button,.account{display:flex;align-items:center;gap:13px;width:100%;height:46px;border-radius:10px;margin-bottom:4px;padding:0 15px;font-size:14px;color:var(--text);font-weight:500}
+nav button.current{background:var(--wash);color:#165edc;font-weight:650}nav button i{color:#6c7c92}nav button.current i{color:var(--blue)}nav b{font:600 12px/20px Arial;background:var(--blue);border-radius:7px;color:white;padding:0 7px}
+.account{height:68px;margin-top:13px;gap:11px;text-align:left;padding:0 8px}.account small{font-weight:400;display:block;margin-top:3px}.avatar{width:36px;height:36px;border-radius:50%;font-weight:650;background:#dfeaff;color:#2459b6}
+main{margin-left:var(--rail)}header{height:70px;background:white;border-bottom:1px solid var(--line);padding:0 34px;color:var(--text);font-size:14px}header .sep{height:18px;border-left:1px solid #d6dee8;margin:0 9px}header b{font-size:15px;color:var(--ink);font-weight:600}.bell{border-radius:50%;position:relative;padding:9px}.bell:after{position:absolute;content:"";top:6px;right:8px;width:7px;height:7px;background:#ffb921;border-radius:50%;border:1px solid white}.guide{gap:7px;border-radius:9px;padding:8px 12px;color:#215fd5;background:#edf4ff;font-weight:550}.guide:hover{background:#e0ebff}
+.wrap{max-width:1420px;padding:0 34px 32px;margin:auto}.heading{height:105px;gap:14px}.heading h1{font-size:28px;letter-spacing:-.8px}.heading .badge{font-size:15px;font-weight:600;background:#e1ebfc;padding:2px 10px;color:#1f5ed0;border-radius:8px}.heading .sync{font-size:13px;color:var(--muted);gap:8px;padding:7px 0 7px 8px}.sync:hover{color:var(--blue)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px}.card{background:white;border-radius:17px;border:1px solid #e2e9f2;box-shadow:0 3px 10px #18376303;min-width:0;overflow:hidden}.tools{padding:14px 23px 19px;border-bottom:1px solid var(--line)}.tabs{gap:25px;margin-bottom:15px}.tabs button{font-size:14px;color:#61718a;line-height:45px;font-weight:500;position:relative;white-space:nowrap}.tabs button.active{color:var(--blue);font-weight:650}.tabs .active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue);border-radius:4px}.tabs button:hover{color:var(--blue);background:white}.tabscount{margin-left:5px;font-size:13px}.field,.sort,.btn{height:40px;border-radius:9px;border:1px solid #dce4ee;gap:8px;padding:0 13px;color:var(--text);justify-content:center;font-size:13px}.field{background:#f7f9fc;border-color:#edf1f6;color:var(--muted);justify-content:flex-start;flex:1;min-width:0}.field:focus-within{border-color:#89b1ff}.field input{outline:none;min-width:0;flex:1;padding:0;color:var(--ink)}input::placeholder{color:#8d9bae}.sort{font-weight:500}
+.entry{width:100%;display:flex;align-items:center;text-align:left;gap:14px;height:96px;padding:0 23px;border-bottom:1px solid #edf1f6;position:relative}.entry.active{background:#edf4ff}.entry.active:before{position:absolute;left:0;width:4px;height:100%;background:var(--blue);content:""}.thumb{width:55px;height:55px;flex:none;background-size:304% auto;background-repeat:no-repeat;border-radius:12px;box-shadow:inset 0 0 0 1px #132f5510}.summary{min-width:0;flex:1}.entry strong{font-size:15px;font-weight:600}.entry .sub{display:flex;align-items:center;gap:6px;font-size:13px;color:#65758d;margin-top:7px;white-space:nowrap}.entry .sub span,.entry strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta{text-align:right;flex:none}.meta small{display:block;margin-top:7px}
+.tag{display:inline-flex;align-items:center;padding:4px 9px;line-height:16px;border-radius:6px;font-size:12px;background:#fff2d7;color:#965400;font-weight:550;white-space:nowrap}.tag.t1{background:#f1efff;color:#6752bc}.tag.t2{background:#e5f6f3;color:#147865}
+.foot{height:51px;display:flex;align-items:center;padding:0 24px;color:var(--muted);font-size:12px;gap:7px}.foot i{color:#40a384}
+#detail{padding:23px 28px 26px;display:flex;flex-direction:column}.sectionhead h2{font-size:18px}.hero{padding:24px 0;gap:15px}.hero .thumb{width:78px;height:78px;border-radius:15px}.hero h2{font-size:20px;line-height:1.5;margin-bottom:7px}.hero small{font-size:13px}.amount{color:#204b9a;background:#eff5ff;border-radius:11px;padding:14px 17px;font-weight:500;gap:9px}.amount b{color:#1759c8;font-size:20px}.amount small{color:#215abd;font-size:13px;margin-left:4px}
+.route{padding:21px 3px;display:grid;grid-template-columns:17px 1fr auto;align-items:center;gap:15px 11px;position:relative}.route b{font-weight:550}.route small{font-size:13px}.route:before{position:absolute;content:"";height:30px;border-left:1.5px dashed #bec9d8;top:36px;left:11px}.dot{width:10px;height:10px;margin:auto;border-radius:50%;border:3px solid #2f73ef;background:white;z-index:1}.dot.end{border-color:#eba421}
+h3{font-size:15px}.section{padding:21px 0}.section .label{font-size:13px;color:var(--muted)}.reason{margin-top:12px;color:#425673;font-size:14px;line-height:1.8;background:#f6f8fb;border-radius:11px;padding:13px 16px}.track{display:flex;margin-top:24px;justify-content:space-between}.step{position:relative;flex:1;display:flex;align-items:center;flex-direction:column;font-size:13px;color:#43546c;gap:5px}.step:not(:last-child):after{position:absolute;content:"";width:calc(100% - 24px);left:calc(50% + 12px);top:7px;height:2px;background:#bbd3fb}.step:nth-child(3):after{background:#dde5f1}.knot{width:16px;height:16px;border-radius:50%;background:#3277ed;color:white;margin-bottom:5px}.step:last-child .knot{background:#ffb930;border:4px solid #ffedc6;width:18px;height:18px;margin:-1px 0 4px}.step:last-child{color:#975500}.action{padding-top:19px;margin-top:auto}.privacy{font-size:12px;color:var(--muted);margin-bottom:15px;gap:6px;justify-content:center}.btn{font-size:14px;font-weight:550;height:46px;flex:1;border-radius:10px}.primary{background:var(--blue);border-color:var(--blue);color:white;flex:1.32}.primary:hover{background:#1556d0}.empty{padding:48px 23px;color:var(--muted);text-align:center}
+dialog{border:none;border-radius:18px;box-shadow:0 20px 80px #15263e24;padding:24px;width:min(420px,92vw);color:var(--ink)}dialog::backdrop{background:#0b1c3950;backdrop-filter:blur(2px)}dialog h2{font-size:18px}dialog p{margin:20px 0;line-height:1.9;white-space:pre-line;color:var(--text)}dialog button{padding:6px;border-radius:6px}
+@media(max-width:1250px){:root{--rail:190px}.wrap,header{padding-inline:22px}.workspace{gap:16px}.entry,.tools,#detail{padding-inline:18px}.tabs{gap:15px}.entry strong{font-size:14px}.entry{gap:10px}.thumb{width:47px;height:47px}.hero h2{font-size:17px}.hero .thumb{width:66px;height:66px}}
+@media(max-width:1090px){aside{transform:translateX(-100%);width:215px;visibility:hidden}body.menu-open aside{transform:none;visibility:visible}body.menu-open #veil{display:block;position:fixed;inset:0;background:#10234642;z-index:2}main{margin-left:0}.mobile{display:flex!important}.desktop{display:none!important}.menu{padding:6px;margin-left:-6px}header{height:60px}}
+@media(min-width:891px){.back{display:none!important}}
+@media(max-width:890px){.workspace{display:block}.workspace:not(.chosen) #detail,.workspace.chosen #queue{display:none}body:has(.chosen) .heading{display:none}.workspace.chosen{padding-top:18px}.entry.active{background:white}.entry.active:before{display:none}.wrap,header{padding-inline:16px}.heading{height:80px}.heading h1{font-size:24px}.heading .sync{font-size:12px}.heading .badge{font-size:13px}.tabs{justify-content:space-between}.tools{padding:7px 16px 14px}.tabs button{font-size:13px}.tabs .tabscount{font-size:12px;margin-left:4px}.tabs{gap:9px;margin-bottom:13px}.entry{height:87px;padding-inline:16px;gap:11px}.thumb{width:47px;height:47px}.entry .sub{font-size:12px;gap:4px}.sort{padding-inline:10px}.tag{font-size:11px;padding:3px 7px}.meta small{font-size:11px}.card{border-radius:14px}.hero h2{font-size:17px}.hero{padding:18px 0;gap:10px}.hero small{font-size:12px}.sectionhead h2{font-size:16px}.track{margin-top:17px}.reason{font-size:13px}.section{padding-block:17px}.back{padding:4px;margin-left:-4px}.amount{padding:11px 14px}.foot{height:43px}.brandmini{font-size:16px;font-weight:750;gap:5px;letter-spacing:-.4px}.brandmini img{width:29px}header .sep{display:none}header{gap:6px!important}.guide{font-size:13px;padding:7px 10px}.action{padding-top:9px}.route{padding-block:18px}.route:before{top:31px}}
+@media(max-width:400px){.wrap,header{padding-inline:12px}.entry,.tools{padding-inline:12px}.field,.sort{font-size:12px;padding-inline:9px}.entry .sub{font-size:11.5px}.entry{gap:9px}.thumb{width:43px;height:43px}.tabs{gap:5px}.entry strong{font-size:13.5px}.hero h2{font-size:16px}.entry .sub span{flex-shrink:1}.section .label{font-size:12px}}
+.wrap{padding-bottom:16px}
+@media(max-width:890px){.entry.active:not(:hover){background:white}}
+</style>
+</head>
+<body>
+<div id="veil" onclick="menu(false)"></div>
+<aside>
+<div class="brand row"><img src="assets/tuntun.svg" alt=""><div>豚豚 <em>ONE</em></div></div>
+<nav id="nav"></nav>
+<div class="spacer"></div>
+<div class="line"></div>
+<button class="account" onclick="show('运营账号','林晓 · 校园运营员\n当前查看范围：校园互助')"><i class="avatar">林</i><div><b>林晓</b><small>校园运营员</small></div><i class="push" data-i="chevron-down"></i></button>
+</aside>
+<main>
+<header class="row">
+<button class="menu mobile" onclick="menu(true)" aria-label="打开菜单"><i data-i="menu"></i></button>
+<b class="mobile row brandmini"><img src="assets/tuntun.svg" alt="">豚豚 ONE</b>
+<b class="desktop">企业运营</b><i class="desktop muted" data-i="chevron-right" data-size="15"></i><span class="desktop">校园互助</span>
+<div class="spacer"></div>
+<button class="row guide" onclick="show('AI 运营助手','可根据脱敏后的订单节点整理处理摘要。仲裁结果仍由运营员确认。')"><i data-i="sparkles" data-size="17"></i>AI 助手</button>
+<span class="sep"></span>
+<button class="bell" aria-label="通知" onclick="show('通知','12:46 · 新增一条积分对账任务\n12:41 · 新增一条信用复核任务')"><i data-i="bell" data-size="21"></i></button>
+</header>
+<div class="wrap">
+<div class="row heading"><h1>待处理</h1><span class="badge">6</span><button class="push row sync" onclick="refresh(this)"><i data-i="refresh-cw" data-size="15"></i><span>更新于 12:48</span></button></div>
+<div class="workspace">
+<section class="card" id="queue">
+<div class="tools">
+<div class="row tabs" id="tabs"></div>
+<div class="row">
+<label class="row field"><i data-i="search" data-size="17"></i><input type="search" aria-label="搜索任务" placeholder="搜索订单号、商品或地点" oninput="draw()"></label>
+<button class="sort row" onclick="earliest=!earliest;this.lastElementChild.textContent=earliest?'最早优先':'最新优先';draw()"><i data-i="list-filter" data-size="16"></i><span>最早优先</span></button>
+</div>
+</div>
+<div id="entries"></div>
+<div class="foot"><i data-i="circle-check" data-size="15"></i><span id="total"></span></div>
+</section>
+<section class="card" id="detail"></section>
+</div>
+</div>
+</main>
+<dialog><div class="row"><h2></h2><button class="push row" aria-label="关闭" onclick="this.closest('dialog').close()"><i data-i="x"></i></button></div><p></p></dialog>
+<script src="assets/icons.js"></script>
+<script>
+const $=q=>document.querySelector(q);
+function icons(){document.querySelectorAll('[data-i]:empty').forEach(el=>{let n=el.dataset.size||19;el.innerHTML='<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+TTicons[el.dataset.i]+'</svg>'})}
+const roles=['争议仲裁','信用复核','积分对账'];
+const nav=['运营工作台',['list-checks','待处理',''],['chart-column','数据总览','今日互助订单 128 笔，已结算 105 笔。'],['receipt-text','全部订单','当前共 128 笔互助订单，其中 3 笔存在争议。'],'交易与信任',['wallet','积分担保','当前有 3 笔争议，1 笔积分待核对。'],['shield-check','信用复核','2 条待复核记录。'],['fingerprint','授权统计','今日发起授权 36 次，通过 31 次，拒绝 3 次，待确认 2 次。'],'服务配置',['book-open','企业知识库','校园取餐点 · 12 条\n互助规则 · 8 条\n常见问题 · 16 条'],['brain-circuit','模型管理','企业助手 · 订单摘要\n用户助手 · 互助咨询']];
+$('#nav').innerHTML=nav.map((n,i)=>typeof n==='string'?'<span>'+n+'</span>':'<button onclick="navigate('+i+')" class="'+(i===1?'current':'')+'"><i data-i="'+n[0]+'"></i>'+n[1]+(i===1?'<b class="push">6</b>':'')+'</button>').join('');
+function menu(on){document.body.classList.toggle('menu-open',on)}
+function navigate(i){menu(false);if(i===1||i===6){$('.workspace').classList.remove('chosen');$('input').value='';filter=i===6?1:-1;draw()}else show(nav[i][1],nav[i][2])}
+function show(title,body){$('dialog h2').textContent=title;$('dialog p').textContent=body;$('dialog').showModal()}
+$('dialog').onclick=e=>{if(e.target===$('dialog')) e.target.close()};
+function refresh(el){el.lastElementChild.textContent='已是最新';setTimeout(()=>el.lastElementChild.textContent='更新于 12:48',1700)}
+const tasks=[
+['照烧鸡腿饭','二食堂','图书馆东门',-1,0,6,'01286',32,'我在图书馆东门没找到餐品，请帮忙核对送达照片和放餐位置。'],
+['冰拿铁咖啡','校园咖啡屋','教学楼 A 座',1,1,5,'01294',26,'双方对送达时间的评价不一致，请核对订单时间线。'],
+['代取快递','南区驿站','学生公寓 3 栋',2,0,8,'01301',21,'包裹放置地点与约定不符，需要核对交接记录。'],
+['红烧牛肉面','一食堂','实验楼北门',0,0,6,'01312',15,'收到的餐品与订单不一致，请核对取餐记录。'],
+['茉莉奶茶','茶饮小站','体育馆南门',4,1,4,'01317',7,'评价与签收记录不符，请复核交接时间。'],
+['代打印资料','文印中心','综合楼大厅',5,2,3,'01328',2,'结算记录需要与积分流水核对。']
+];
+let selected=0,filter=-1,earliest=true;
+const photo=t=>'<div class="thumb" style="background-image:url(assets/'+(t[3]<0?'rice':'menu')+'.png);'+(t[3]<0?'background-size:cover;background-position:center':'background-position:'+t[3]%3*50+'% '+Math.floor(t[3]/3)*50+'%')+'"></div>';
+const tag=t=>'<span class="tag t'+t[4]+'">'+roles[t[4]]+'</span>';
+function choose(i){selected=i;$('.workspace').classList.add('chosen');draw();if(innerWidth<=890)scrollTo(0,0)}
+function draw(){
+let q=$('input').value.trim().toLowerCase();
+let list=tasks.map((t,i)=>i).filter(i=>{let t=tasks[i];return (filter<0||filter===t[4])&&[t[0],t[1],t[2],'TT20261218'+t[6]].join(' ').toLowerCase().includes(q)});
+if(!earliest)list.reverse();
+if(!list.includes(selected))selected=list[0];
+$('#tabs').innerHTML=['全部',...roles].map((n,i)=>'<button class="'+(i-1===filter?'active':'')+'" onclick="filter='+(i-1)+';draw()">'+n+'<span class="tabscount">'+tasks.filter(t=>i===0||t[4]===i-1).length+'</span></button>').join('');
+$('#entries').innerHTML=list.map(i=>{let t=tasks[i];return '<button class="entry '+(selected===i?'active':'')+'" onclick="choose('+i+')">'+photo(t)+'<div class="summary"><strong>'+t[0]+'</strong><div class="sub"><span>'+t[1]+'</span><i data-i="arrow-right" data-size="13"></i><span>'+t[2]+'</span></div></div><div class="meta">'+tag(t)+'<small>已等 '+t[7]+' 分钟</small></div></button>'}).join('')||'<div class="empty">未找到匹配的订单</div>';
+$('#total').textContent='共 '+list.length+' 项';
+let t=tasks[selected];
+if(!t){$('#detail').innerHTML='<div class="empty">请选择一项任务</div>';icons();return}
+let when=48-t[7];let whenLabel=m=>m<0?'11:'+String(60+m).padStart(2,0):'12:'+String(m).padStart(2,0);
+$('#detail').innerHTML='<div class="row sectionhead"><button class="mobile back" aria-label="返回列表" onclick="back()"><i data-i="arrow-left"></i></button><h2>订单详情</h2><div class="push">'+tag(t)+'</div></div>'+
+'<div class="row hero">'+photo(t)+'<div><h2>'+t[1]+' · '+t[0]+'</h2><small>订单号　TT20261218'+t[6]+'</small></div></div>'+
+'<div class="amount row"><i data-i="shield-check" data-size="20"></i>'+(t[4]===0?'担保积分已冻结':t[4]===1?'担保积分已结算':'担保积分待核对')+'<div class="push"><b>'+t[5]+'</b><small>积分</small></div></div>'+
+'<div class="route"><i class="dot"></i><b>'+t[1]+'</b><small>取件点</small><i class="dot end"></i><b>'+t[2]+'</b><small>送达点</small></div><div class="line"></div>'+
+'<div class="section"><div class="row"><h3>'+['争议原因','复核原因','对账说明'][t[4]]+'</h3><span class="label push">'+['发单人提交','接单人提交','系统标记'][t[4]]+' · '+whenLabel(when)+'</span></div><p class="reason">'+t[8]+'</p></div><div class="line"></div>'+
+'<div class="section"><h3>订单进度</h3><div class="track">'+['已接单','已取件','已送达',['提交争议','申请复核','待对账'][t[4]]].map((k,i)=>'<div class="step"><i class="knot" '+(i<3?'data-i="check" data-size="11"':'')+'></i>'+k+'<small>'+whenLabel(when-[28,19,6,0][i])+'</small></div>').join('')+'</div></div>'+
+'<div class="action"><div class="privacy row"><i data-i="lock-keyhole" data-size="13"></i>双方身份信息已隐藏</div><div class="row"><button class="btn row" onclick="evidence()">查看记录</button><button class="btn primary row" onclick="review()">'+['进入仲裁','进入复核','核对流水'][t[4]]+'<i data-i="arrow-right" data-size="17"></i></button></div></div>';
+icons();
+}
+function evidence(){let t=tasks[selected];show('履约记录',t[1]+' → '+t[2]+'\n接单人已标记送达。'+(t[4]===0?'发单人尚未确认。':'')+'\n\n'+t[8])}
+function review(){let t=tasks[selected];show(roles[t[4]],'TT20261218'+t[6]+' · '+t[5]+' 积分\n\n'+['请先核对送达凭证与双方说明，再决定放款或退款。','请核对双方申诉与订单记录，再确认是否调整信用。','请比对担保冻结、放款与退款流水。'][t[4]])}
+function back(){$('.workspace').classList.remove('chosen')}
+draw();
+</script>
+</body>
+</html>
